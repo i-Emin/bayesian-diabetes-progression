@@ -1,8 +1,8 @@
-# Yeniden üretme
+# Yeniden �retme
 
-Proje kökünden `Rscript scripts/analyze.R` çalıştır. Analiz R 4.5.2 ile doğrulandı ve ek paket gerektirmiyor. `data/diabetes.tsv` bulunmazsa betik kaynak sayfadaki dosyayı indirir.
+Proje k�k�nden `Rscript scripts/analyze.R` �al��t�r. Analiz R 4.5.2 ile do�ruland� ve ek paket gerektirmiyor. `data/diabetes.tsv` bulunmazsa betik kaynak sayfadaki dosyay� indirir.
 
-Katsayı tablosu, çapraz doğrulama hataları, sonsal öngörü tanıları ve grafikler `reports/generated/` dizinine yazılır. Çapraz doğrulama tohumu 5123, sonsal öngörü simülasyonu tohumu 5124. Çapraz doğrulama her gözlemi bir kez değerlendirme katında tutar. Çıkarım tabloları tam veriyle, performans tabloları kat dışı öngörülerle hesaplanır.
+Katsay� tablosu, �apraz do�rulama hatalar�, sonsal �ng�r� tan�lar� ve grafikler `reports/generated/` dizinine yaz�l�r. �apraz do�rulama tohumu 5123, sonsal �ng�r� sim�lasyonu tohumu 5124. �apraz do�rulama her g�zlemi bir kez de�erlendirme kat�nda tutar. ��kar�m tablolar� tam veriyle, performans tablolar� kat d��� �ng�r�lerle hesaplan�r.
 
 
-Kat dışı %95 öngörü aralıkları için gözlenen kapsama oranı ve ortalama genişlik de CV tablosuna yazılır. OLS aralığı klasik t öngörü aralığıdır. Bayesçi aralık, yeni gözleme ait marjinal Student-t sonsal öngörü dağılımından gelir. Ham TSV Git tarafından izlenmez. Çevrimdışı tekrar için kaynak TSV dosyasını `data/diabetes.tsv` olarak yerleştir.
+Kat d��� %95 �ng�r� aral�klar� i�in g�zlenen kapsama oran� ve ortalama geni�lik de CV tablosuna yaz�l�r. OLS aral��� klasik t �ng�r� aral���d�r. Bayes�i aral�k, yeni g�zleme ait marjinal Student-t sonsal �ng�r� da��l�m�ndan gelir. Ham TSV Git taraf�ndan izlenmez. �evrimd��� tekrar i�in kaynak TSV dosyas�n� `data/diabetes.tsv` olarak yerle�tir.
