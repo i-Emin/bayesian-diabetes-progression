@@ -17,10 +17,11 @@ y <- d$score
 
 # beta | variance ~ N(m0, variance * V0); variance ~ InvGamma(a0,b0).
 # InvGamma uses density proportional to v^(-a0-1) exp(-b0/v).
-m0 <- c(1.5, rep(0, ncol(X) - 1))
+
 a0 <- 3
 b0 <- 1.28
 bayes <- function(X, y, slope_variance) {
+  m0 <- c(1.5, rep(0, ncol(X) - 1))
   prior_precision <- diag(1 / c(4, rep(slope_variance, ncol(X) - 1)))
   V <- chol2inv(chol(prior_precision + crossprod(X)))
   m <- drop(V %*% (prior_precision %*% m0 + crossprod(X, y)))
@@ -122,5 +123,6 @@ cat("R2:", summary(ols)$r.squared, "\n")
 print(results, digits = 8, row.names = FALSE)
 print(metrics, row.names = FALSE)
 print(cbind(observed, checks))
+
 
 

@@ -22,3 +22,7 @@ Bayesçi ana modelde VKİ'deki 5 birimlik fark için sonsal ortalama **+42,39 pu
 | [reports/report_draft.md](reports/report_draft.md) | Yöntem, bulgular ve tartışma |
 | [reports/generated/](reports/generated/) | Hesaplanan tablolar ve tanı grafikleri |
 
+
+## Ek model deneyi
+
+Altı serum ölçümü eklendiğinde kat dışı RMSE Bayesçi modelde 60,29'dan 54,66'ya, OLS'de 60,29'dan 54,66'ya indi. VKİ kare terimi Bayesçi RMSE'yi 54,49'a indirdi. Aynı katlardaki bu küçük ek fark keşifsel bir bulgudur. [Karşılaştırma tablosu](reports/generated/extended_cv_metrics.csv) · [R betiği](scripts/extend_models.R)
