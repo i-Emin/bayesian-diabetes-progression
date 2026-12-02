@@ -1,24 +1,24 @@
-# Bayes�i Do�rusal Regresyon � IST5123
+# Bayesçi Doğrusal Regresyon · IST5123
 
-**Diyabet ilerleme skorunun Bayes�i do�rusal regresyonla modellenmesi**  
-�brahim Emin �PEK � Y�ld�z Teknik �niversitesi � 7 Aral�k 2026
+**Diyabet ilerleme skorunun Bayesçi doğrusal regresyonla modellenmesi**  
+İbrahim Emin İPEK · Yıldız Teknik Üniversitesi · 7 Aralık 2026
 
-## Ara�t�rma sorusu
+## Araştırma sorusu
 
-Ya�, cinsiyet ve ortalama kan bas�nc� sabitken ba�lang��taki VK�'deki 5 birimlik fark, bir y�l sonraki diyabet ilerleme skoruyla nas�l ili�kili?
+Yaş, cinsiyet ve ortalama kan basıncı sabitken başlangıçtaki VKİ'deki 5 birimlik fark, bir yıl sonraki diyabet ilerleme skoruyla nasıl ilişkili?
 
-Klasik �oklu do�rusal regresyon kar��la�t�rma modelidir. Ana y�ntem, normal olabilirlik ile normal-ters gama e�lenik �nsellerinden elde edilen Bayes�i do�rusal regresyondur. Ayn� de�i�kenleri ve �apraz do�rulama katlar�n� kullanan modeller, hem katsay� ��kar�m� hem de nokta �ng�r�s� bak�m�ndan kar��la�t�r�l�r.
+Klasik çoklu doğrusal regresyon karşılaştırma modelidir. Ana yöntem, normal olabilirlik ile normal–ters gama eşlenik önsellerinden elde edilen Bayesçi doğrusal regresyondur. Aynı değişkenleri ve çapraz doğrulama katlarını kullanan modeller, hem katsayı çıkarımı hem de nokta öngörüsü bakımından karşılaştırılır.
 
-## �lk �al��t�rma
+## İlk çalıştırma
 
-Bayes�i ana modelde VK�'deki 5 birimlik fark i�in sonsal ortalama **+42,39 puan** ve %95 inan�l�rl�k aral��� **[35,49; 49,28]**. Klasik tahmin **+42,42** ve %95 g�ven aral��� **[35,49; 49,35]**. 10 katl� �apraz do�rulamada iki modelin RMSE'si iki ondal�kta **60,29**. Bu �rnekte Bayes�i yakla��m�n sunumdaki esas katk�s� katsay� belirsizli�inin olas�l�ksal yorumu ve �nsel duyarl�l�k incelemesidir.
+Bayesçi ana modelde VKİ'deki 5 birimlik fark için sonsal ortalama **+42,39 puan** ve %95 inanılırlık aralığı **[35,49; 49,28]**. Klasik tahmin **+42,42** ve %95 güven aralığı **[35,49; 49,35]**. 10 katlı çapraz doğrulamada iki modelin RMSE'si iki ondalıkta **60,29**. Bu örnekte Bayesçi yaklaşımın sunumdaki esas katkısı katsayı belirsizliğinin olasılıksal yorumu ve önsel duyarlılık incelemesidir.
 
-| Dosya | ��erik |
+| Dosya | İçerik |
 |---|---|
-| [REPRODUCE.md](REPRODUCE.md) | �al��t�rma ve sonu�lar� yeniden �retme |
-| [data/README.md](data/README.md) | Veri kayna�� ve de�i�kenler |
-| [scripts/analyze.R](scripts/analyze.R) | R analizi ve g�rseller |
-| [reports/literature_matrix.md](reports/literature_matrix.md) | Bir kitap ve be� hakemli makale |
-| [reports/report_draft.md](reports/report_draft.md) | Y�ntem, bulgular ve tart��ma |
-| [reports/generated/](reports/generated/) | Hesaplanan tablolar ve tan� grafikleri |
+| [REPRODUCE.md](REPRODUCE.md) | Çalıştırma ve sonuçları yeniden üretme |
+| [data/README.md](data/README.md) | Veri kaynağı ve değişkenler |
+| [scripts/analyze.R](scripts/analyze.R) | R analizi ve görseller |
+| [reports/literature_matrix.md](reports/literature_matrix.md) | Bir kitap ve beş hakemli makale |
+| [reports/report_draft.md](reports/report_draft.md) | Yöntem, bulgular ve tartışma |
+| [reports/generated/](reports/generated/) | Hesaplanan tablolar ve tanı grafikleri |
 

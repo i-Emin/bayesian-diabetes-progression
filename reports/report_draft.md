@@ -1,47 +1,47 @@
-# Diyabet ilerleme skorunun Bayes�i do�rusal regresyonla modellenmesi
+# Diyabet ilerleme skorunun Bayesçi doğrusal regresyonla modellenmesi
 
-�brahim Emin �PEK � IST5123 � Y�ld�z Teknik �niversitesi
+İbrahim Emin İPEK · IST5123 · Yıldız Teknik Üniversitesi
 
-## Giri�, literat�r ve ama�
+## Giriş, literatür ve amaç
 
-Bir do�rusal modelde katsay�, di�er de�i�kenler sabitken a��klay�c� de�i�kendeki birim farka e�lik eden ortalama yan�t fark�n� ifade eder. Ayn� ortalama yap�s� klasik veya Bayes�i yolla ele al�nabilir. Lindley ve Smith (1972) do�rusal modelde �nsel bilginin kullan�l���n�, Gabry ve arkada�lar� (2019) ise model veriye uydurulduktan sonra g�zlenen verinin modelden �retilen tekrarlarla kar��la�t�r�lmas�n� ele al�r. Diyabet verisi Efron ve arkada�lar�n�n (2004) de�i�ken se�imi �al��mas�ndan gelir. Bu projenin amac�, ba�lang�� VK�'si ile takip skoru aras�ndaki ili�kiyi tahmin etmek, katsay� belirsizli�inin iki yakla��mda nas�l yorumland���n� g�stermek ve �nsel se�imine duyarl�l��� �l�mektir.
+Bir doğrusal modelde katsayı, diğer değişkenler sabitken açıklayıcı değişkendeki birim farka eşlik eden ortalama yanıt farkını ifade eder. Aynı ortalama yapısı klasik veya Bayesçi yolla ele alınabilir. Lindley ve Smith (1972) doğrusal modelde önsel bilginin kullanılışını, Gabry ve arkadaşları (2019) ise model veriye uydurulduktan sonra gözlenen verinin modelden üretilen tekrarlarla karşılaştırılmasını ele alır. Diyabet verisi Efron ve arkadaşlarının (2004) değişken seçimi çalışmasından gelir. Bu projenin amacı, başlangıç VKİ'si ile takip skoru arasındaki ilişkiyi tahmin etmek, katsayı belirsizliğinin iki yaklaşımda nasıl yorumlandığını göstermek ve önsel seçimine duyarlılığı ölçmektir.
 
-## Materyal ve y�ntem
+## Materyal ve yöntem
 
-442 ki�inin ba�lang�� ya�, VK� ve ortalama kan bas�nc� �l��mleri ile kategorik cinsiyet kodu kullan�ld�. Yan�t, bir y�l sonraki ilerleme skorudur. Hesaplamada skor 100'e b�l�nd�. Ya�, VK� ve tansiyon s�ras�yla (ya�-50)/10, (VK�-25)/5, (tansiyon-90)/10 olarak kodland�. B�ylece sonu� tablosunda VK� katsay�s� 5 birimlik farka d��en puan olarak geri �l�eklenebilir. T�m modeller ayn� d�rt a��klay�c�y� kullan�r.
+442 kişinin başlangıç yaş, VKİ ve ortalama kan basıncı ölçümleri ile kategorik cinsiyet kodu kullanıldı. Yanıt, bir yıl sonraki ilerleme skorudur. Hesaplamada skor 100'e bölündü. Yaş, VKİ ve tansiyon sırasıyla (yaş−50)/10, (VKİ−25)/5, (tansiyon−90)/10 olarak kodlandı. Böylece sonuç tablosunda VKİ katsayısı 5 birimlik farka düşen puan olarak geri ölçeklenebilir. Tüm modeller aynı dört açıklayıcıyı kullanır.
 
-Ortalama yap� $E(y_i | x_i)=x_i^T\beta$. Ko�ullu olarak ba��ms�z ve sabit varyansl� normal hatalar varsay�l�r. Ya�, VK� ve tansiyon modele do�rusal girer. Etkile�im terimi kullan�lmaz. Klasik model OLS ile uyarlan�r ve VK� i�in t tabanl� g�ven aral��� hesaplan�r. Bayes�i modelde $v=\sigma^2$ i�in ters gama $(a_0,b_0)=(3,1.28)$ ve $\beta|v \sim N(m_0,vV_0)$ se�ilir. $m_0=(1.5,0,0,0,0)$ olup kesi�im i�in $V_0$ k��egen de�eri 4't�r. Di�er katsay�lar�n k��egen de�erleri geni� �nselde 4, duyarl�l�k modelinde 0.0625'tir. Bu de�erler klinik bilgiden t�retilmi� de�ildir. �ki farkl� d�zenlile�tirme d�zeyinin etkisini g�stermek �zere se�ilmi�tir. Ham skor biriminde VK� katsay�s�n�n marjinal �nsel Student-t �l�ekleri s�ras�yla 130,64 ve 16,33 puand�r. Bunlar da��l�m�n standart sapmas� de�ildir.
+Ortalama yapı $E(y_i | x_i)=x_i^T\beta$. Koşullu olarak bağımsız ve sabit varyanslı normal hatalar varsayılır. Yaş, VKİ ve tansiyon modele doğrusal girer. Etkileşim terimi kullanılmaz. Klasik model OLS ile uyarlanır ve VKİ için t tabanlı güven aralığı hesaplanır. Bayesçi modelde $v=\sigma^2$ için ters gama $(a_0,b_0)=(3,1.28)$ ve $\beta|v \sim N(m_0,vV_0)$ seçilir. $m_0=(1.5,0,0,0,0)$ olup kesişim için $V_0$ köşegen değeri 4'tür. Diğer katsayıların köşegen değerleri geniş önselde 4, duyarlılık modelinde 0.0625'tir. Bu değerler klinik bilgiden türetilmiş değildir. İki farklı düzenlileştirme düzeyinin etkisini göstermek üzere seçilmiştir. Ham skor biriminde VKİ katsayısının marjinal önsel Student-t ölçekleri sırasıyla 130,64 ve 16,33 puandır. Bunlar dağılımın standart sapması değildir.
 
-Sonsal g�ncellemede $V_n=(V_0^{-1}+X^TX)^{-1}$ ve $m_n=V_n(V_0^{-1}m_0+X^Ty)$. $a_n=a_0+n/2$ ve $b_n$ art�k kareleri ile katsay�n�n �nsel merkezden uzakl���n� i�erir. Marjinal katsay� da��l�m� $2a_n$ serbestlik dereceli Student-t olur. Aral�k bu da��l�m�n %2,5 ve %97,5 dilimlerinden elde edilir. Kapal� bi�imli ��z�m nedeniyle katsay� da��l�m� i�in MCMC gerekmez. S�f�r merkezli �nselde kareli katsay� uzakl���, Hoerl ve Kennard'�n (1970) ridge cezas�na benzer bir k���ltme sa�lar.
+Sonsal güncellemede $V_n=(V_0^{-1}+X^TX)^{-1}$ ve $m_n=V_n(V_0^{-1}m_0+X^Ty)$. $a_n=a_0+n/2$ ve $b_n$ artık kareleri ile katsayının önsel merkezden uzaklığını içerir. Marjinal katsayı dağılımı $2a_n$ serbestlik dereceli Student-t olur. Aralık bu dağılımın %2,5 ve %97,5 dilimlerinden elde edilir. Kapalı biçimli çözüm nedeniyle katsayı dağılımı için MCMC gerekmez. Sıfır merkezli önselde kareli katsayı uzaklığı, Hoerl ve Kennard'ın (1970) ridge cezasına benzer bir küçültme sağlar.
 
-�ng�r�de �� model ayn� 10 rassal katta kar��la�t�r�ld�. OLS tahmini ve Bayes�i sonsal �ng�r� ortalamas� �zerinden kat d��� RMSE ve MAE hesapland�. Geni� �nselli model i�in ayr�ca g�zlenen skorun standart sapmas�, %5 ve %95 kantilleri ve �arp�kl���, 2.000 sonsal �ng�r� tekrar�ndaki istatistiklerle kar��la�t�r�ld�.
+Öngörüde üç model aynı 10 rassal katta karşılaştırıldı. OLS tahmini ve Bayesçi sonsal öngörü ortalaması üzerinden kat dışı RMSE ve MAE hesaplandı. Geniş önselli model için ayrıca gözlenen skorun standart sapması, %5 ve %95 kantilleri ve çarpıklığı, 2.000 sonsal öngörü tekrarındaki istatistiklerle karşılaştırıldı.
 
-## Sonu�lar
+## Sonuçlar
 
-| Model | VK� fark� ba��na puan (+5 VK�) | %95 aral�k | CV RMSE | CV MAE |
+| Model | VKİ farkı başına puan (+5 VKİ) | %95 aralık | CV RMSE | CV MAE |
 |---|---:|---:|---:|---:|
 | Klasik OLS | 42,42 | [35,49; 49,35] | 60,29 | 49,54 |
-| Bayes - geni� �nsel | 42,39 | [35,49; 49,28] | 60,29 | 49,54 |
-| Bayes - dar �nsel | 40,39 | [33,62; 47,17] | 60,31 | 49,60 |
+| Bayes — geniş önsel | 42,39 | [35,49; 49,28] | 60,29 | 49,54 |
+| Bayes — dar önsel | 40,39 | [33,62; 47,17] | 60,31 | 49,60 |
 
-Klasik aral�k bir g�ven aral���d�r. Ayn� �rnekleme ve aral�k kurma i�lemi tekrarland���nda aral�klar�n yakla��k %95'i ger�ek katsay�y� kapsar. Bayes�i aral�k, g�zlenen veri ve se�ilen model alt�nda katsay�ya ili�kin sonsal olas�l���n %95'ini kapsar. Her iki Bayes�i �nsel alt�nda pozitif katsay�n�n sonsal olas�l��� %99,9'un �zerindedir. Dar �nsel, kestirimi yakla��k 2 puan s�f�ra yakla�t�rd�. OLS modelinin tam verideki $R^2$ de�eri 0,400'd�r.
+Klasik aralık bir güven aralığıdır. Aynı örnekleme ve aralık kurma işlemi tekrarlandığında aralıkların yaklaşık %95'i gerçek katsayıyı kapsar. Bayesçi aralık, gözlenen veri ve seçilen model altında katsayıya ilişkin sonsal olasılığın %95'ini kapsar. Her iki Bayesçi önsel altında pozitif katsayının sonsal olasılığı %99,9'un üzerindedir. Dar önsel, kestirimi yaklaşık 2 puan sıfıra yaklaştırdı. OLS modelinin tam verideki $R^2$ değeri 0,400'dür.
 
-![VK� �nsel ve sonsal da��l�mlar�](generated/bmi_posterior.png)
+![VKİ önsel ve sonsal dağılımları](generated/bmi_posterior.png)
 
-## Yeni g�zlem i�in �ng�r� aral�klar�
+## Yeni gözlem için öngörü aralıkları
 
-| Model | %95 aral���n kat d��� kapsamas� | Ortalama aral�k geni�li�i |
+| Model | %95 aralığın kat dışı kapsaması | Ortalama aralık genişliği |
 |---|---:|---:|
 | Klasik OLS | %96,38 | 237,33 puan |
-| Bayes - geni� �nsel | %96,15 | 236,21 puan |
-| Bayes - dar �nsel | %96,38 | 238,70 puan |
+| Bayes — geniş önsel | %96,15 | 236,21 puan |
+| Bayes — dar önsel | %96,38 | 238,70 puan |
 
-Bu aral�klar yeni ki�inin skoruna aittir. VK� katsay�s� i�in hesaplanan belirsizlik aral�klar�ndan farkl� bir niceli�i �l�er. Toplam kapsama %95'e yak�n olsa da sonsal �ng�r� kontrol� alt kuyrukta ve �arp�kl�kta uyum sorununa i�aret eder.
+Bu aralıklar yeni kişinin skoruna aittir. VKİ katsayısı için hesaplanan belirsizlik aralıklarından farklı bir niceliği ölçer. Toplam kapsama %95'e yakın olsa da sonsal öngörü kontrolü alt kuyrukta ve çarpıklıkta uyum sorununa işaret eder.
 
-## Tart��ma ve �neriler
+## Tartışma ve öneriler
 
-Kat d��� hatalar birbirine yak�nd�r. Bu veri ve modelde �ng�r� �st�nl���n� destekleyen belirgin bir fark g�zlenmedi. Uyum kontrol�nde g�zlenen %5 kantili 51 puan iken model tekrarlar�n�n %95 aral��� yakla��k 11-44 puand�. G�zlenen �arp�kl�k 0,438 iken tekrar aral��� yakla��k -0,135-0,311 idi. Normal ve sabit varyansl� model alt kuyru�u ve asimetriyi s�n�rl� temsil ediyor. %95 �st kantil ve standart sapma ise belirtilen kontrol aral�klar� i�inde kald�. Sonraki ad�mlar farkl� yan�t da��l�mlar�n�, VK� i�in do�rusal olmayan terimleri ve ek serum �l��mleriyle d�zeltilmi� katsay� duyarl�l���n� incelemektir. D�� kohort do�rulamas� yap�lmad�. Sonu� �al��madaki hasta verisine ve modele ko�ullu bir ili�kidir; g�zlemsel tasar�m nedensel yorum i�in yeterli de�ildir.
+Kat dışı hatalar birbirine yakındır. Bu veri ve modelde öngörü üstünlüğünü destekleyen belirgin bir fark gözlenmedi. Uyum kontrolünde gözlenen %5 kantili 51 puan iken model tekrarlarının %95 aralığı yaklaşık 11–44 puandı. Gözlenen çarpıklık 0,438 iken tekrar aralığı yaklaşık −0,135–0,311 idi. Normal ve sabit varyanslı model alt kuyruğu ve asimetriyi sınırlı temsil ediyor. %95 üst kantil ve standart sapma ise belirtilen kontrol aralıkları içinde kaldı. Sonraki adımlar farklı yanıt dağılımlarını, VKİ için doğrusal olmayan terimleri ve ek serum ölçümleriyle düzeltilmiş katsayı duyarlılığını incelemektir. Dış kohort doğrulaması yapılmadı. Sonuç çalışmadaki hasta verisine ve modele koşullu bir ilişkidir; gözlemsel tasarım nedensel yorum için yeterli değildir.
 
 ## Kaynaklar
 
-[Bibliyografya ve literat�r matrisi](literature_matrix.md)
+[Bibliyografya ve literatür matrisi](literature_matrix.md)
